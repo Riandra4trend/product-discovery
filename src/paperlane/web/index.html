@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperLane · Sales assistant</title>
+<style>
+  :root { --ink: #1f2933; --muted: #6b7785; --line: #e3e7ec; --brand: #0b6e4f; --bg: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; }
+  header h1 span { color: var(--brand); }
+  #status { margin-left: auto; font-size: 12px; color: var(--muted); }
+  main { max-width: 900px; margin: 0 auto; padding: 16px 20px 150px; }
+  .message { margin: 14px 0; display: flex; flex-direction: column; }
+  .message.customer { align-items: flex-end; }
+  .bubble { max-width: 92%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .customer .bubble { background: var(--brand); color: #fff; border-bottom-right-radius: 3px; }
+  .assistant .bubble { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .card { margin-top: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; max-width: 92%; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-bottom: none; }
+  details { font-size: 12px; color: var(--muted); margin-top: 6px; max-width: 92%; }
+  details pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); padding: 8px; border-radius: 8px; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 20px 14px; }
+  .composer { max-width: 900px; margin: 0 auto; display: flex; gap: 8px; }
+  textarea { flex: 1; resize: none; height: 46px; padding: 11px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 0 16px; cursor: pointer; background: var(--brand); color: #fff; }
+  button.secondary { background: #eef1f4; color: var(--ink); }
+  button:disabled { opacity: .5; cursor: progress; }
+  .examples { max-width: 900px; margin: 0 auto 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .examples button { background: #eef6f2; color: var(--brand); padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+  .error { color: #a61b1b; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>PaperLane</span> · Sales assistant</h1>
+  <div id="status">Connecting…</div>
+</header>
+<main id="conversation" aria-live="polite"></main>
+<footer>
+  <div class="examples" id="examples"></div>
+  <form class="composer" id="composer">
+    <textarea id="message" placeholder="e.g. We need letter-size flyers, one side, colour, under 250 a pack, 20 packs." aria-label="Message"></textarea>
+    <button type="submit" id="send">Send</button>
+    <button type="button" class="secondary" id="reset" title="Start a new conversation">New</button>
+  </form>
+</footer>
+<script>
+"use strict";
+const EXAMPLES = [
+  "We need letter-size flyers, one side, colour, under 250 a pack, 20 packs.",
+  "10 reams of A4 80gsm copy paper, cheapest please",
+  "A4 gloss flyers 170gsm double-sided, 10 packs",
+  "Do you have envelopes?",
+];
+const conversation = document.getElementById("conversation");
+const input = document.getElementById("message");
+const send = document.getElementById("send");
+let sessionId = localStorage.getItem("paperlane-session");
+
+function element(tag, attributes = {}, text) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;  // never innerHTML: names come from a website
+  return node;
+}
+
+function thb(value) {
+  const [whole, fraction = ""] = String(value).split(".");
+  return "฿" + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + fraction.padEnd(2, "0").slice(0, 2);
+}
+
+function addMessage(role, text, meta) {
+  const wrapper = element("div", { class: `message ${role}` });
+  wrapper.append(element("div", { class: "bubble" }, text));
+  if (meta) wrapper.append(element("div", { class: "meta" }, meta));
+  conversation.append(wrapper);
+  wrapper.scrollIntoView({ behavior: "smooth", block: "end" });
+  return wrapper;
+}
+
+function quoteCard(quote) {
+  const card = element("div", { class: "card" });
+  card.append(element("h3", {}, "Quote (THB, excl. VAT unless stated)"));
+  const table = element("table");
+  const head = element("tr");
+  for (const [label, numeric] of [["Item", false], ["Packs", true], ["Unit price", true], ["Amount", true]]) {
+    head.append(element("th", numeric ? { class: "num" } : {}, label));
+  }
+  table.append(head);
+  for (const line of quote.lines) {
+    const row = element("tr");
+    row.append(element("td", {}, `${line.sku} · ${line.name}`));
+    row.append(element("td", { class: "num" }, String(line.packs)));
+    row.append(element("td", { class: "num" }, thb(line.unit_price.amount)));
+    row.append(element("td", { class: "num" }, thb(line.line_total)));
+    table.append(row);
+  }
+  const summary = [["Subtotal", quote.subtotal], ["Delivery", quote.delivery], ["VAT 7%", quote.vat], ["Total", quote.total]];
+  for (const [label, amount] of summary) {
+    const row = element("tr", label === "Total" ? { class: "total" } : {});
+    row.append(element("td", { colspan: "3" }, label));
+    row.append(element("td", { class: "num" }, thb(amount)));
+    table.append(row);
+  }
+  card.append(table);
+  return card;
+}
+
+async function chat(message) {
+  addMessage("customer", message);
+  send.disabled = true;
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, session_id: sessionId }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail ? JSON.stringify(body.detail) : response.statusText);
+    sessionId = body.session_id;
+    localStorage.setItem("paperlane-session", sessionId);
+    const outcomes = body.resolution.items.map((item) => item.outcome).join(", ") || "conversation";
+    const wrapper = addMessage("assistant", body.reply, `${outcomes} · interpreter: ${body.interpreter}`);
+    if (body.resolution.quote) wrapper.append(quoteCard(body.resolution.quote));
+    const details = element("details");
+    details.append(element("summary", {}, "How I read your request"));
+    details.append(element("pre", {}, JSON.stringify(body.interpretation, null, 2)));
+    wrapper.append(details);
+  } catch (error) {
+    addMessage("assistant", `Sorry, something went wrong: ${error.message}`).classList.add("error");
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+}
+
+async function loadStatus() {
+  const status = document.getElementById("status");
+  try {
+    const response = await fetch("/health");
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail);
+    const published = new Date(body.catalog.published_at).toLocaleString();
+    status.textContent = `${body.catalog.products} products · catalog of ${published} · ${body.interpreter}`;
+  } catch (error) {
+    status.textContent = `Catalog unavailable: ${error.message}`;
+    status.classList.add("error");
+  }
+}
+
+document.getElementById("composer").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message) return;
+  input.value = "";
+  chat(message);
+});
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    document.getElementById("composer").requestSubmit();
+  }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  sessionId = null;
+  localStorage.removeItem("paperlane-session");
+  conversation.replaceChildren();
+  input.focus();
+});
+const examples = document.getElementById("examples");
+for (const example of EXAMPLES) {
+  const chip = element("button", { type: "button" }, example);
+  chip.addEventListener("click", () => chat(example));
+  examples.append(chip);
+}
+loadStatus();
+</script>
+</body>
+</html>

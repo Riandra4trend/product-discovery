@@ -1,0 +1,352 @@
+{
+  "case_set": "stress",
+  "interpreter": "rules",
+  "started_at": "2026-10-29T17:42:17.959321Z",
+  "catalog_run_id": 1,
+  "results": [
+    {
+      "case": {
+        "id": "S01",
+        "description": "Shorthand quantity '3k' and terse wording",
+        "turns": [
+          "need 3k a5 leaflets both sides colour"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PR-A5-MT-100-44",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "5056.39",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "total: expected ฿5,056.39, got none"
+      ],
+      "reply": "For flyer printing, A5, double-sided, full colour, the best match is Digital Flyers A5 – Matte · 100 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A5-MT-100-44): ฿179.00 per pack (volume prices: ฿168.26 from 5, ฿157.52 from 20 packs).\nAlso available:\n- Digital Flyers A5 – Gloss · 100 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A5-GL-100-44): ฿185.00 per pack\n- Digital Flyers A5 – Matte · 130 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A5-MT-130-44): ฿199.00 per pack\n- Digital Flyers A5 – Gloss · 130 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A5-GL-130-44): ฿209.00 per pack\n- How many packs (pack of 100 printed sheets) do you need?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-PR-A5-MT-100-44"
+      ],
+      "observed_total": null,
+      "latency_ms": 40
+    },
+    {
+      "case": {
+        "id": "S02",
+        "description": "Quantity written as a word",
+        "turns": [
+          "Can I get twenty reams of A4 copy paper, 80gsm?"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-CP-A4-80-NUSA",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "2664.30",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "total: expected ฿2,664.30, got none"
+      ],
+      "reply": "For copy paper, A4, 80 gsm, the best match is Nusa Paper Copy A4 80gsm (item PL-CP-A4-80-NUSA): ฿121.50 per ream (volume prices: ฿117.00 from 10, ฿110.00 from 50 reams).\nAlso available:\n- PaperLane Essentials Recycled A4 80gsm (item PL-CP-A4-80-ECO): ฿125.00 per ream\n- Lotus Bright Premium A4 80gsm (item PL-CP-A4-80): ฿129.00 per ream\n- How many reams (ream of 500 sheets) do you need?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-CP-A4-80-NUSA"
+      ],
+      "observed_total": null,
+      "latency_ms": 15
+    },
+    {
+      "case": {
+        "id": "S03",
+        "description": "Thai request (A4 flyers, four-colour, two sides, 1,000 sheets)",
+        "turns": [
+          "ใบปลิว A4 สี่สี 2 หน้า 1000 ใบ"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PR-A4-MT-100-44",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "3067.26",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "item 1: recommended expected PL-PR-A4-MT-100-44, got None",
+        "total: expected ฿3,067.26, got none"
+      ],
+      "reply": "Happy to help with A4. To quote exactly, could you tell me:\n- Do you need plain paper (from ฿109.00 per ream) or printed flyers (from ฿119.00 per pack)?\n- How many packs do you need?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        null
+      ],
+      "observed_total": null,
+      "latency_ms": 8
+    },
+    {
+      "case": {
+        "id": "S04",
+        "description": "\"Printing photos\" means photo paper, not a print job",
+        "turns": [
+          "Something for printing photos at home, glossy A4, 3 packs"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PH-A4-180-GL",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "767.19",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "item 1: recommended expected PL-PH-A4-180-GL, got None",
+        "total: expected ฿767.19, got none"
+      ],
+      "reply": "Happy to help with flyer printing, A4, gloss finish, 3 packs. To quote exactly, could you tell me:\n- Single-sided (from ฿215.00 per pack) or double-sided (from ฿299.00 per pack)?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        null
+      ],
+      "observed_total": null,
+      "latency_ms": 9
+    },
+    {
+      "case": {
+        "id": "S05",
+        "description": "Approximate count with no unit word",
+        "turns": [
+          "We'd like flyers for our cafe, letter size, about 500, colour on one side"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PR-LTR-MT-100-40",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "1292.03",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "total: expected ฿1,292.03, got none"
+      ],
+      "reply": "For flyer printing, US Letter, single-sided, full colour, the best match is Letter-size Flyers (8.5 × 11 in) – Matte · 100 gsm · Single-sided · Full colour (CMYK) (item PL-PR-LTR-MT-100-40): ฿225.00 per pack (volume prices: ฿211.50 from 5, ฿198.00 from 20 packs).\nAlso available:\n- Letter-size Flyers (8.5 × 11 in) – Gloss · 100 gsm · Single-sided · Full colour (CMYK) (item PL-PR-LTR-GL-100-40): ฿235.00 per pack\n- Letter-size Flyers (8.5 × 11 in) – Matte · 130 gsm · Single-sided · Full colour (CMYK) (item PL-PR-LTR-MT-130-40): ฿249.00 per pack\n- Letter-size Flyers (8.5 × 11 in) – Gloss · 170 gsm · Single-sided · Full colour (CMYK) (item PL-PR-LTR-GL-170-40): ฿259.00 per pack\n- How many packs (pack of 100 printed sheets) do you need?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-PR-LTR-MT-100-40"
+      ],
+      "observed_total": null,
+      "latency_ms": 10
+    },
+    {
+      "case": {
+        "id": "S06",
+        "description": "\"Same but double-sided\" must keep size and quantity from the previous turn",
+        "turns": [
+          "20 packs of A5 flyers, single-sided, full colour",
+          "same but double-sided"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PR-A5-MT-100-44",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "3370.93",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [
+        "item 1: outcome expected matched, got needs_details",
+        "item 1: recommended expected PL-PR-A5-MT-100-44, got None",
+        "total: expected ฿3,370.93, got none"
+      ],
+      "reply": "Happy to help with flyer printing, double-sided. To quote exactly, could you tell me:\n- Which size: A5 (from ฿99.00 per pack), A4 (from ฿159.00 per pack) or US Letter (from ฿165.00 per pack)?\n- Black and white (from ฿99.00 per pack) or full colour (from ฿179.00 per pack)?\n- How many packs (pack of 100 printed sheets) do you need?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        null
+      ],
+      "observed_total": null,
+      "latency_ms": 12
+    },
+    {
+      "case": {
+        "id": "S07",
+        "description": "Vague 'cheapest paper for my printer'",
+        "turns": [
+          "I want the cheapest paper you have for my printer, A4, 5 reams"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-CP-A4-70",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "743.65",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [],
+      "reply": "For paper, A4, white, 5 packs, I recommend:\nSiam Office Copy Paper A4 70gsm (item PL-CP-A4-70, ream of 500 sheets, in stock)\n฿109.00 per ream × 5 = ฿545.00 (list price)\nWhy it fits: A4, white.\nAlso fits:\n- Lotus Bright Everyday A4 75gsm (item PL-CP-A4-75): ฿118.00 per ream, ฿590.00 for 5\n- Nusa Paper Copy A4 80gsm (item PL-CP-A4-80-NUSA): ฿121.50 per ream, ฿607.50 for 5\n- PaperLane Essentials Recycled A4 80gsm (item PL-CP-A4-80-ECO): ฿125.00 per ream, ฿625.00 for 5\n\nQuote (THB, prices exclude VAT):\n- 5 × PL-CP-A4-70 @ ฿109.00 = ฿545.00\nSubtotal: ฿545.00\nDelivery: ฿150.00 (free from ฿3,000.00; add ฿2,455.00 more to qualify)\nVAT 7% on ฿695.00: ฿48.65\nTotal: ฿743.65\n\nAssumptions: white paper, as no colour was mentioned.\n\nPrices and stock as published on 29 October 2026. Shall I confirm this order?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-CP-A4-70"
+      ],
+      "observed_total": "743.65",
+      "latency_ms": 11
+    },
+    {
+      "case": {
+        "id": "S08",
+        "description": "Weight PaperLane doesn't stock; closest card offered",
+        "turns": [
+          "Do you have 300gsm card?"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "no_match",
+              "sku": null,
+              "alternatives_include": [
+                "PL-CS-A4-250-WH"
+              ],
+              "unavailable_include": []
+            }
+          ],
+          "total": null,
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [],
+      "reply": "Sorry, nothing in our catalog matches card and photo paper, 300 gsm exactly.\nThe closest options are:\n- PaperLane Card A4 250gsm White (item PL-CS-A4-250-WH): ฿225.00 per pack; 250 gsm instead of 300 gsm\n- PhotoPro Matte A4 230gsm (item PL-PH-A4-230-MT): ฿229.00 per pack; 230 gsm instead of 300 gsm, not card\nWould one of these work for you?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        null
+      ],
+      "observed_total": null,
+      "latency_ms": 22
+    },
+    {
+      "case": {
+        "id": "S09",
+        "description": "Soft wish ('ideally heavier') ranks, the out-of-stock 170 gsm is skipped",
+        "turns": [
+          "We need 2000 copies of a flyer, A4, both sides, colour, glossy, ideally heavier paper"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-PR-A4-GL-130-44",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "6384.05",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [],
+      "reply": "For flyer printing, A4, gloss finish, double-sided, full colour, 2,000 sheets, I recommend:\nDigital Flyers A4 – Gloss · 130 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A4-GL-130-44, pack of 100 printed sheets, in stock)\n฿298.32 per pack × 20 = ฿5,966.40 (volume price for 20+ packs, list ฿339.00)\nWhy it fits: A4, gloss finish, double-sided, full colour.\nAlso fits:\n- Digital Flyers A4 – Gloss · 100 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A4-GL-100-44): ฿263.12 per pack, ฿5,262.40 for 20\nNote: Digital Flyers A4 – Gloss · 170 gsm · Double-sided · Full colour (CMYK) (item PL-PR-A4-GL-170-44) would also fit but is out of stock, expected back 12 November 2026, so I can't offer it today.\n\nQuote (THB, prices exclude VAT):\n- 20 × PL-PR-A4-GL-130-44 @ ฿298.32 = ฿5,966.40\nSubtotal: ฿5,966.40\nDelivery: free (orders from ฿3,000.00)\nVAT 7% on ฿5,966.40: ฿417.65\nTotal: ฿6,384.05\n\nPrices and stock as published on 29 October 2026. Shall I confirm this order?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-PR-A4-GL-130-44"
+      ],
+      "observed_total": "6384.05",
+      "latency_ms": 9
+    },
+    {
+      "case": {
+        "id": "S10",
+        "description": "Short price question",
+        "turns": [
+          "Price for 7 reams of A5 paper?"
+        ],
+        "expect": {
+          "items": [
+            {
+              "outcome": "matched",
+              "sku": "PL-CP-A5-80",
+              "alternatives_include": [],
+              "unavailable_include": []
+            }
+          ],
+          "total": "699.78",
+          "within_budget": null,
+          "reply_includes": [],
+          "reply_excludes": []
+        }
+      },
+      "failures": [],
+      "reply": "For paper, A5, 7 packs, I recommend:\nPaperLane Essentials A5 80gsm (item PL-CP-A5-80, ream of 500 sheets, in stock)\n฿72.00 per ream × 7 = ฿504.00 (list price)\nWhy it fits: A5.\n\nQuote (THB, prices exclude VAT):\n- 7 × PL-CP-A5-80 @ ฿72.00 = ฿504.00\nSubtotal: ฿504.00\nDelivery: ฿150.00 (free from ฿3,000.00; add ฿2,496.00 more to qualify)\nVAT 7% on ฿654.00: ฿45.78\nTotal: ฿699.78\n\nPrices and stock as published on 29 October 2026. Shall I confirm this order?",
+      "interpreter": "rules",
+      "catalog_run_id": 1,
+      "observed_skus": [
+        "PL-CP-A5-80"
+      ],
+      "observed_total": "699.78",
+      "latency_ms": 9
+    }
+  ]
+}
